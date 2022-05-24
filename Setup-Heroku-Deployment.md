@@ -13,3 +13,11 @@ heroku login
 ```
 heroku git:remote -a gitnoter
 ```
+
+#### Push heroku.yml file to heroku repo
+```
+git add heroku.yml
+git commit -m "Add heroku.yml"
+heroku stack:set container
+git push heroku master
+```
