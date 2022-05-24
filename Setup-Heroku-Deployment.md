@@ -9,12 +9,13 @@
 heroku login
 ```
 
-#### Set heroku remote link in local git repo
+#### Create a local git repo & link it to heroku-app repo
 ```
+git init
 heroku git:remote -a gitnoter
 ```
 
-#### Push heroku.yml file to heroku repo
+#### Push heroku.yml file to heroku-app repo
 ```
 git add heroku.yml
 git commit -m "Add heroku.yml"
