@@ -9,16 +9,18 @@
 heroku login
 ```
 
-#### Create a local git repo & link it to heroku-app repo
+#### Setup environment variables using heroku config
 ```
-git init
-heroku git:remote -a gitnoter
+heroku config:set SECRETKEY='<secret>'
+heroku config:set DATABASE_URL='<auto-set-by-heroku>'
+heroku config:set DATABASE_SSLMODE='require'
+heroku config:set DATABASE_DEBUG='true'
+heroku config:set HTTPSERVER_PORT='$PORT'
+heroku config:set HTTPSERVER_DEBUG='true'
+heroku config:set OAUTH2_GITHUB_CLIENTID='<github_client_id>'
+heroku config:set OAUTH2_GITHUB_CLIENTSECRET='<github_client_secret>'
+heroku config:set OAUTH2_GITHUB_REDIRECTURL='https://gitnoter.herokuapp.com/api/v1/oauth2/github/callback'
 ```
 
-#### Push heroku.yml file to heroku-app repo
-```
-git add heroku.yml
-git commit -m "Add heroku.yml"
-heroku stack:set container
-git push heroku master
-```
+#### References & useful links
+- [Manage Hero Postgres using CLI](https://devcenter.heroku.com/articles/managing-heroku-postgres-using-cli)
