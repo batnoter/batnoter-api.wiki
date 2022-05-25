@@ -1,27 +1,27 @@
-#### Create `Production` environment in github
+## Create `Production` environment in github
 - Access environments from [https://github.com/vivekweb2013/gitnoter-api/settings/environments](https://github.com/vivekweb2013/gitnoter-api/settings/environments)
 
-#### Setup `HEROKU_API_KEY` secret in Production environment.
+## Setup `HEROKU_API_KEY` secret in Production environment.
 - Get the heroku api create from [https://dashboard.heroku.com/account](https://dashboard.heroku.com/account)
 
-#### Login to heroku
+## Login to heroku
 ```
 heroku login
 ```
 
-#### Create gitnoter app & set the stack to container
+## Create gitnoter app & set the stack to container
 ```
 heroku create gitnoter
 heroku stack:set container -a gitnoter
 ```
 
-#### Create postgres inside inside heroku app using addons
+## Create postgres inside inside heroku app using addons
 ```
 heroku addons:create heroku-postgresql:hobby-dev -a gitnoter
 ```
 This will create a postgres instance inside `gitnoter` heroku app and it also sets the `DATABASE_URL` environment variable (heroku app config).
 
-#### Setup environment variables using heroku config
+## Setup environment variables using heroku config
 ```
 heroku config:set SECRETKEY='<secret>'
 heroku config:set DATABASE_URL='<auto-set-by-heroku>'
@@ -34,19 +34,19 @@ heroku config:set OAUTH2_GITHUB_CLIENTSECRET='<github_client_secret>'
 heroku config:set OAUTH2_GITHUB_REDIRECTURL='https://gitnoter.herokuapp.com/api/v1/oauth2/github/callback'
 ```
 
-#### Prepare database
-##### Install postgres client psql if not installed already
+## Prepare database
+### Install postgres client psql if not installed already
 ```
 brew install libpq
 ```
 
-##### Create `gitnoter` schema
+### Create `gitnoter` schema
 ```
 heroku pg:psql -a gitnoter
 CREATE SCHEMA IF NOT EXISTS gitnoter;
 ```
 
-##### Run database migration locally
+### Run database migration locally
 Unfortunately heroku does not have an option to update the docker command (`CMD`) and run the image. So we can not use gitnoter docker image on heroku to run migrations. We can do it locally simply be running
 ```
 migrate -path migrations -database "postgresql://user:password@host:5432/database?search_path=gitnoter&sslmode=require" -verbose up
@@ -58,10 +58,10 @@ After successful migration restart heroku app
 heroku restart -a gitnoter
 ```
 
-#### Check application logs using below heroku cli
+## Check application logs using below heroku cli
 ```
 heroku logs -a gitnoter --tail
 ```
 
-#### References & useful links
+## References & useful links
 - [Manage Hero Postgres using CLI](https://devcenter.heroku.com/articles/managing-heroku-postgres-using-cli)
