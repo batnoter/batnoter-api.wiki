@@ -16,8 +16,9 @@ heroku create gitnoter
 
 #### Create postgres inside inside heroku app using addons
 ```
-heroku addons:attach postgresql-gitnoter -a gitnoter
+heroku addons:create heroku-postgresql:hobby-dev -a gitnoter
 ```
+This will create a postgres instance inside `gitnoter` heroku app and it also sets the DATABASE_URL environment(config) variable.
 
 #### Setup environment variables using heroku config
 ```
