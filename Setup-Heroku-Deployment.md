@@ -21,6 +21,11 @@ heroku addons:create heroku-postgresql:hobby-dev -a gitnoter
 ```
 This will create a postgres instance inside `gitnoter` heroku app and it also sets the `DATABASE_URL` environment variable (heroku app config).
 
+#### Install postgres client psql if not installed already
+```
+brew install libpq
+```
+
 #### Setup environment variables using heroku config
 ```
 heroku config:set SECRETKEY='<secret>'
