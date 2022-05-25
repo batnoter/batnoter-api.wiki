@@ -37,7 +37,7 @@ Unfortunately heroku does not have an option to update the docker command (`CMD`
 ```
 migrate -path migrations -database "postgresql://user:password@host:5432/database?search_path=gitnoter&sslmode=require" -verbose up
 ```
-Just replace the postgres url with the heroku config `DATABASE_URL` value.
+Just replace the postgres url with the [heroku config](https://dashboard.heroku.com/apps/gitnoter/settings) `DATABASE_URL` value.
 
 #### Setup environment variables using heroku config
 ```
