@@ -58,7 +58,7 @@ After successful migration restart heroku app
 heroku restart -a gitnoter
 ```
 
-#### See the application logs using below heroku cli
+#### Check application logs using below heroku cli
 ```
 heroku logs -a gitnoter --tail
 ```
