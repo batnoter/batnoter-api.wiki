@@ -9,6 +9,11 @@
 heroku login
 ```
 
+#### Create postgres inside inside heroku app using addons
+```
+heroku addons:attach postgresql-gitnoter -a gitnoter
+```
+
 #### Setup environment variables using heroku config
 ```
 heroku config:set SECRETKEY='<secret>'
