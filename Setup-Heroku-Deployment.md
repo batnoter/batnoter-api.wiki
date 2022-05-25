@@ -26,6 +26,12 @@ This will create a postgres instance inside `gitnoter` heroku app and it also se
 brew install libpq
 ```
 
+#### Create `gitnoter` schema
+```
+heroku pg:psql -a gitnoter
+CREATE SCHEMA IF NOT EXISTS gitnoter;
+```
+
 #### Setup environment variables using heroku config
 ```
 heroku config:set SECRETKEY='<secret>'
