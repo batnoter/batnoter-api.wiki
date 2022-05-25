@@ -9,9 +9,10 @@
 heroku login
 ```
 
-#### Create gitnoter app
+#### Create gitnoter app & set the stack to container
 ```
 heroku create gitnoter
+heroku stack:set container --app gitnoter
 ```
 
 #### Create postgres inside inside heroku app using addons
