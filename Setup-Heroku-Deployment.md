@@ -9,6 +9,11 @@
 heroku login
 ```
 
+#### Create gitnoter app
+```
+heroku create gitnoter
+```
+
 #### Create postgres inside inside heroku app using addons
 ```
 heroku addons:attach postgresql-gitnoter -a gitnoter
