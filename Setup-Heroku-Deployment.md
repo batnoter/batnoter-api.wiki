@@ -2,7 +2,11 @@
 - Access environments from [https://github.com/vivekweb2013/gitnoter-api/settings/environments](https://github.com/vivekweb2013/gitnoter-api/settings/environments)
 
 ## Setup `HEROKU_API_KEY` secret in github
-- Get the heroku api create from [https://dashboard.heroku.com/account](https://dashboard.heroku.com/account)
+- Go to [https://dashboard.heroku.com/account](https://dashboard.heroku.com/account)
+- Scroll down to `API Key` secret
+- Click on Reveal button and copy the api key
+- Now go to github repository and open `Settings > Secrets > Action`
+- Add a secret `HEROKU_API_KEY` with the copied value
 
 ## Login to heroku
 ```
