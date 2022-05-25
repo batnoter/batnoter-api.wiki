@@ -19,7 +19,7 @@ heroku stack:set container --app gitnoter
 ```
 heroku addons:create heroku-postgresql:hobby-dev -a gitnoter
 ```
-This will create a postgres instance inside `gitnoter` heroku app and it also sets the DATABASE_URL environment(config) variable.
+This will create a postgres instance inside `gitnoter` heroku app and it also sets the `DATABASE_URL` environment variable (heroku app config).
 
 #### Setup environment variables using heroku config
 ```
