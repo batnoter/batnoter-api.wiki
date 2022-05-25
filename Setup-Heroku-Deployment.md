@@ -65,3 +65,4 @@ heroku logs -a gitnoter --tail
 
 ## References & useful links
 - [Manage Hero Postgres using CLI](https://devcenter.heroku.com/articles/managing-heroku-postgres-using-cli)
+- [Pushing an Existing Image to Heroku](https://devcenter.heroku.com/articles/container-registry-and-runtime#pushing-an-existing-image)
