@@ -41,7 +41,7 @@ This will create a postgres instances inside respective heroku apps and it also 
 ```
 # setup staging app configs
 heroku config:set APP_SECRETKEY='<secret>' -a gitnoter-staging
-heroku config:set APP_CLIENTURL='https://localhost:3000' -a gitnoter-staging
+heroku config:set APP_CLIENTURL='http://localhost:3000' -a gitnoter-staging
 heroku config:set DATABASE_SSLMODE='require' -a gitnoter-staging
 heroku config:set DATABASE_DEBUG='true' -a gitnoter-staging
 heroku config:set HTTPSERVER_PORT='$PORT' -a gitnoter-staging
@@ -85,6 +85,8 @@ Unfortunately heroku does not have an option to update the docker command (`CMD`
 migrate -path migrations -database "postgresql://user:password@host:5432/database?search_path=gitnoter&sslmode=require" -verbose up
 ```
 Just replace the postgres url with the [heroku config](https://dashboard.heroku.com/apps/gitnoter/settings) `DATABASE_URL` value.
+
+**NOTE:** Make sure to provide `?search_path=gitnoter&sslmode=require` in the connection url
 
 After successful migration restart the respective heroku app
 ```
