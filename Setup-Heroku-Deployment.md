@@ -16,27 +16,48 @@ heroku login
 
 ## Create gitnoter app & set the stack to container
 ```
+# create staging instance
+heroku create gitnoter-staging
+heroku stack:set container -a gitnoter-staging
+
+# create production instance
 heroku create gitnoter
 heroku stack:set container -a gitnoter
 ```
 
 ## Create postgres inside inside heroku app using addons
 ```
+# create staging instance
+heroku addons:create heroku-postgresql:hobby-dev -a gitnoter-staging
+
+# create production instance
 heroku addons:create heroku-postgresql:hobby-dev -a gitnoter
 ```
-This will create a postgres instance inside `gitnoter` heroku app and it also sets the `DATABASE_URL` environment variable (heroku app config).
+This will create a postgres instances inside respective heroku apps and it also sets the `DATABASE_URL` environment variable (heroku app config).
 
 ## Setup environment variables using heroku config
 ```
-heroku config:set SECRETKEY='<secret>'
-heroku config:set DATABASE_URL='<auto-set-by-heroku>'
-heroku config:set DATABASE_SSLMODE='require'
-heroku config:set DATABASE_DEBUG='true'
-heroku config:set HTTPSERVER_PORT='$PORT'
-heroku config:set HTTPSERVER_DEBUG='true'
-heroku config:set OAUTH2_GITHUB_CLIENTID='<github_client_id>'
-heroku config:set OAUTH2_GITHUB_CLIENTSECRET='<github_client_secret>'
-heroku config:set OAUTH2_GITHUB_REDIRECTURL='https://gitnoter.herokuapp.com/api/v1/oauth2/github/callback'
+# setup staging app configs
+heroku config:set SECRETKEY='<secret>' -a gitnoter-staging
+heroku config:set DATABASE_URL='<auto-set-by-heroku>' -a gitnoter-staging
+heroku config:set DATABASE_SSLMODE='require' -a gitnoter-staging
+heroku config:set DATABASE_DEBUG='true' -a gitnoter-staging
+heroku config:set HTTPSERVER_PORT='$PORT' -a gitnoter-staging
+heroku config:set HTTPSERVER_DEBUG='true' -a gitnoter-staging
+heroku config:set OAUTH2_GITHUB_CLIENTID='<github_client_id>' -a gitnoter-staging
+heroku config:set OAUTH2_GITHUB_CLIENTSECRET='<github_client_secret>' -a gitnoter-staging
+heroku config:set OAUTH2_GITHUB_REDIRECTURL='https://gitnoter.herokuapp.com/api/v1/oauth2/github/callback' -a gitnoter-staging
+
+# setup production app configs
+heroku config:set SECRETKEY='<secret>' -a gitnoter
+heroku config:set DATABASE_URL='<auto-set-by-heroku>' -a gitnoter
+heroku config:set DATABASE_SSLMODE='require' -a gitnoter
+heroku config:set DATABASE_DEBUG='true' -a gitnoter
+heroku config:set HTTPSERVER_PORT='$PORT' -a gitnoter
+heroku config:set HTTPSERVER_DEBUG='true' -a gitnoter
+heroku config:set OAUTH2_GITHUB_CLIENTID='<github_client_id>' -a gitnoter
+heroku config:set OAUTH2_GITHUB_CLIENTSECRET='<github_client_secret>' -a gitnoter
+heroku config:set OAUTH2_GITHUB_REDIRECTURL='https://gitnoter.herokuapp.com/api/v1/oauth2/github/callback' -a gitnoter
 ```
 
 ## Prepare database
@@ -47,6 +68,11 @@ brew install libpq
 
 ### Create `gitnoter` schema
 ```
+# create schema in staging instance
+heroku pg:psql -a gitnoter-staging
+CREATE SCHEMA IF NOT EXISTS gitnoter;
+
+# create schema in production instance
 heroku pg:psql -a gitnoter
 CREATE SCHEMA IF NOT EXISTS gitnoter;
 ```
@@ -58,13 +84,15 @@ migrate -path migrations -database "postgresql://user:password@host:5432/databas
 ```
 Just replace the postgres url with the [heroku config](https://dashboard.heroku.com/apps/gitnoter/settings) `DATABASE_URL` value.
 
-After successful migration restart heroku app
+After successful migration restart heroku apps
 ```
+heroku restart -a gitnoter-staging
 heroku restart -a gitnoter
 ```
 
 ## Check application logs using below heroku cli
 ```
+heroku logs -a gitnoter-staging --tail
 heroku logs -a gitnoter --tail
 ```
 
