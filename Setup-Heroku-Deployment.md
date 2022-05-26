@@ -84,7 +84,7 @@ migrate -path migrations -database "postgresql://user:password@host:5432/databas
 ```
 Just replace the postgres url with the [heroku config](https://dashboard.heroku.com/apps/gitnoter/settings) `DATABASE_URL` value.
 
-After successful migration restart heroku apps
+After successful migration restart the respective heroku app
 ```
 heroku restart -a gitnoter-staging
 heroku restart -a gitnoter
