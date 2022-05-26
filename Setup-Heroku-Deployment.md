@@ -45,7 +45,7 @@ heroku config:set HTTPSERVER_PORT='$PORT' -a gitnoter-staging
 heroku config:set HTTPSERVER_DEBUG='true' -a gitnoter-staging
 heroku config:set OAUTH2_GITHUB_CLIENTID='<github_client_id>' -a gitnoter-staging
 heroku config:set OAUTH2_GITHUB_CLIENTSECRET='<github_client_secret>' -a gitnoter-staging
-heroku config:set OAUTH2_GITHUB_REDIRECTURL='https://gitnoter.herokuapp.com/api/v1/oauth2/github/callback' -a gitnoter-staging
+heroku config:set OAUTH2_GITHUB_REDIRECTURL='https://gitnoter-staging.herokuapp.com/api/v1/oauth2/github/callback' -a gitnoter-staging
 
 # setup production app configs
 heroku config:set SECRETKEY='<secret>' -a gitnoter
