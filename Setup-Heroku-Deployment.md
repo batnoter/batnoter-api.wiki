@@ -39,7 +39,6 @@ This will create a postgres instances inside respective heroku apps and it also 
 ```
 # setup staging app configs
 heroku config:set SECRETKEY='<secret>' -a gitnoter-staging
-heroku config:set DATABASE_URL='<auto-set-by-heroku>' -a gitnoter-staging
 heroku config:set DATABASE_SSLMODE='require' -a gitnoter-staging
 heroku config:set DATABASE_DEBUG='true' -a gitnoter-staging
 heroku config:set HTTPSERVER_PORT='$PORT' -a gitnoter-staging
@@ -50,7 +49,6 @@ heroku config:set OAUTH2_GITHUB_REDIRECTURL='https://gitnoter.herokuapp.com/api/
 
 # setup production app configs
 heroku config:set SECRETKEY='<secret>' -a gitnoter
-heroku config:set DATABASE_URL='<auto-set-by-heroku>' -a gitnoter
 heroku config:set DATABASE_SSLMODE='require' -a gitnoter
 heroku config:set DATABASE_DEBUG='true' -a gitnoter
 heroku config:set HTTPSERVER_PORT='$PORT' -a gitnoter
