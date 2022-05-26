@@ -1,5 +1,6 @@
-## Create `Production` environment in github
-- Access environments from [https://github.com/vivekweb2013/gitnoter-api/settings/environments](https://github.com/vivekweb2013/gitnoter-api/settings/environments)
+## Create github environments for staging and production deployment
+- Go to github repository and open `Settings > Environments`
+- Create environments `Staging` and `Production`
 
 ## Setup heroku api key secret in github
 - Go to [https://dashboard.heroku.com/account](https://dashboard.heroku.com/account)
