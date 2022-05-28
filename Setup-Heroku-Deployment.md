@@ -100,6 +100,12 @@ heroku logs -a gitnoter-staging --tail
 heroku logs -a gitnoter --tail
 ```
 
+## Download & apply postgres dump
+```
+heroku pg:psql -a <HEROKU_APP_NAME>
+pg_dump -Fc --no-acl --no-owner -h <DB_HOST> -U <DB_USER> <DB_NAME> > backup.dump
+```
+
 ## References & useful links
 - [Manage Hero Postgres using CLI](https://devcenter.heroku.com/articles/managing-heroku-postgres-using-cli)
 - [Pushing an Existing Image to Heroku](https://devcenter.heroku.com/articles/container-registry-and-runtime#pushing-an-existing-image)
