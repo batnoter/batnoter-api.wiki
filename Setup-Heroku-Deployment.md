@@ -103,7 +103,13 @@ heroku logs -a gitnoter --tail
 ## Download & apply postgres dump
 ```
 heroku pg:psql -a <HEROKU_APP_NAME>
-pg_dump -Fc --no-acl --no-owner -h <DB_HOST> -U <DB_USER> <DB_NAME> > backup.dump
+
+# take the db dump
+pg_dump -Fp --no-acl --no-owner -h <DB_HOST> -U <DB_USER> <DB_NAME> > db_dump.sql
+# this will prompt for database password, once entered you will get the dump file locally in current directory.
+
+# restore the db dump by overriding any existing database if exist
+pg_restore -Fp -c --if-exists -h <DB_HOST> -d <DB_NAME> -U <DB_USER> db_dump.sql
 ```
 
 ## References & useful links
