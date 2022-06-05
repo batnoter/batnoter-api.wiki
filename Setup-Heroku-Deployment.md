@@ -40,6 +40,7 @@ Type:CNAME Host:api Value:gitnoter.herokuapp.com
 
 ### Using Cloudflare reverse proxy worker
 - Login to your cloudflare account
+- Add the site, setup the cloudflare name servers as instructed in the process
 - Click on `Workers > Create a Service`
 - Add the following
   ```
