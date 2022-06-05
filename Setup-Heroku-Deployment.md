@@ -113,10 +113,12 @@ brew install libpq
 # create schema in staging instance
 heroku pg:psql -a batnoter-staging
 CREATE SCHEMA IF NOT EXISTS batnoter;
+exit
 
 # create schema in production instance
 heroku pg:psql -a batnoter
 CREATE SCHEMA IF NOT EXISTS batnoter;
+exit
 ```
 
 ### Run database migration locally
