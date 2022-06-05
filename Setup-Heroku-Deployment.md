@@ -16,25 +16,25 @@
 heroku login
 ```
 
-## Create gitnoter app & set the stack to container
+## Create batnoter app & set the stack to container
 ```
 # create staging instance
-heroku create gitnoter-staging
-heroku stack:set container -a gitnoter-staging
+heroku create batnoter-staging
+heroku stack:set container -a batnoter-staging
 
 # create production instance
-heroku create gitnoter
-heroku stack:set container -a gitnoter
+heroku create batnoter
+heroku stack:set container -a batnoter
 ```
 
 ## Point api subdomain to heroku app
 ### Using heroku's custom domain feature
 ```
-heroku domains:add api.gitnoter.com -a gitnoter
+heroku domains:add api.batnoter.com -a batnoter
 ```
 Then go to your domain registrar and configure the the CNAME DNS record to point to heroku app
 ```
-Type:CNAME Host:api Value:gitnoter.herokuapp.com
+Type:CNAME Host:api Value:batnoter.herokuapp.com
 ```
 **NOTE:** To add a custom domain using heroku, you will need to have your heroku account verified by adding credit card (heroku does not charge you for custom subdomain). If you don't have a credit card or you do not wish to use it with heroku you can use the below alternate method that makes use of Cloudflare workers and creates a reverse proxy to heroku app.
 
@@ -54,7 +54,7 @@ Type:CNAME Host:api Value:gitnoter.herokuapp.com
     // e.g. https://domain.com/blog/page
     var url = new URL(request.url)
     // set hostname to the place we're proxying requests from
-    url.hostname = "gitnoter.herokuapp.com"
+    url.hostname = "batnoter.herokuapp.com"
   
     // pass the modified url back to the request,
     let response = await fetch(url, request)
@@ -70,36 +70,36 @@ This will now reverse proxy all the requests to the `api.batnoter.com` to `batno
 ## Create postgres inside inside heroku app using addons
 ```
 # create staging instance
-heroku addons:create heroku-postgresql:hobby-dev -a gitnoter-staging
+heroku addons:create heroku-postgresql:hobby-dev -a batnoter-staging
 
 # create production instance
-heroku addons:create heroku-postgresql:hobby-dev -a gitnoter
+heroku addons:create heroku-postgresql:hobby-dev -a batnoter
 ```
 This will create a postgres instances inside respective heroku apps and it also sets the `DATABASE_URL` environment variable (heroku app config).
 
 ## Setup environment variables using heroku config
 ```
 # setup staging app configs
-heroku config:set APP_SECRETKEY='<secret>' -a gitnoter-staging
-heroku config:set APP_CLIENTURL='http://localhost:3000' -a gitnoter-staging
-heroku config:set DATABASE_SSLMODE='require' -a gitnoter-staging
-heroku config:set DATABASE_DEBUG='true' -a gitnoter-staging
-heroku config:set HTTPSERVER_PORT='$PORT' -a gitnoter-staging
-heroku config:set HTTPSERVER_DEBUG='true' -a gitnoter-staging
-heroku config:set OAUTH2_GITHUB_CLIENTID='<github_client_id>' -a gitnoter-staging
-heroku config:set OAUTH2_GITHUB_CLIENTSECRET='<github_client_secret>' -a gitnoter-staging
-heroku config:set OAUTH2_GITHUB_REDIRECTURL='https://gitnoter-staging.herokuapp.com/api/v1/oauth2/github/callback' -a gitnoter-staging
+heroku config:set APP_SECRETKEY='<secret>' -a batnoter-staging
+heroku config:set APP_CLIENTURL='http://localhost:3000' -a batnoter-staging
+heroku config:set DATABASE_SSLMODE='require' -a batnoter-staging
+heroku config:set DATABASE_DEBUG='true' -a batnoter-staging
+heroku config:set HTTPSERVER_PORT='$PORT' -a batnoter-staging
+heroku config:set HTTPSERVER_DEBUG='true' -a batnoter-staging
+heroku config:set OAUTH2_GITHUB_CLIENTID='<github_client_id>' -a batnoter-staging
+heroku config:set OAUTH2_GITHUB_CLIENTSECRET='<github_client_secret>' -a batnoter-staging
+heroku config:set OAUTH2_GITHUB_REDIRECTURL='https://batnoter-staging.herokuapp.com/api/v1/oauth2/github/callback' -a batnoter-staging
 
 # setup production app configs
-heroku config:set APP_SECRETKEY='<secret>' -a gitnoter
-heroku config:set APP_CLIENTURL='https://gitnoter.com' -a gitnoter
-heroku config:set DATABASE_SSLMODE='require' -a gitnoter
-heroku config:set DATABASE_DEBUG='true' -a gitnoter
-heroku config:set HTTPSERVER_PORT='$PORT' -a gitnoter
-heroku config:set HTTPSERVER_DEBUG='true' -a gitnoter
-heroku config:set OAUTH2_GITHUB_CLIENTID='<github_client_id>' -a gitnoter
-heroku config:set OAUTH2_GITHUB_CLIENTSECRET='<github_client_secret>' -a gitnoter
-heroku config:set OAUTH2_GITHUB_REDIRECTURL='https://gitnoter.herokuapp.com/api/v1/oauth2/github/callback' -a gitnoter
+heroku config:set APP_SECRETKEY='<secret>' -a batnoter
+heroku config:set APP_CLIENTURL='https://gitnoter.com' -a batnoter
+heroku config:set DATABASE_SSLMODE='require' -a batnoter
+heroku config:set DATABASE_DEBUG='true' -a batnoter
+heroku config:set HTTPSERVER_PORT='$PORT' -a batnoter
+heroku config:set HTTPSERVER_DEBUG='true' -a batnoter
+heroku config:set OAUTH2_GITHUB_CLIENTID='<github_client_id>' -a batnoter
+heroku config:set OAUTH2_GITHUB_CLIENTSECRET='<github_client_secret>' -a batnoter
+heroku config:set OAUTH2_GITHUB_REDIRECTURL='https://batnoter.herokuapp.com/api/v1/oauth2/github/callback' -a batnoter
 ```
 
 ## Prepare database
@@ -108,15 +108,15 @@ heroku config:set OAUTH2_GITHUB_REDIRECTURL='https://gitnoter.herokuapp.com/api/
 brew install libpq
 ```
 
-### Create `gitnoter` schema
+### Create `batnoter` schema
 ```
 # create schema in staging instance
-heroku pg:psql -a gitnoter-staging
-CREATE SCHEMA IF NOT EXISTS gitnoter;
+heroku pg:psql -a batnoter-staging
+CREATE SCHEMA IF NOT EXISTS batnoter;
 
 # create schema in production instance
-heroku pg:psql -a gitnoter
-CREATE SCHEMA IF NOT EXISTS gitnoter;
+heroku pg:psql -a batnoter
+CREATE SCHEMA IF NOT EXISTS batnoter;
 ```
 
 ### Run database migration locally
@@ -126,18 +126,18 @@ migrate -path migrations -database "postgresql://user:password@host:5432/databas
 ```
 Just replace the postgres url with the [heroku config](https://dashboard.heroku.com/apps/gitnoter/settings) `DATABASE_URL` value.
 
-**NOTE:** Make sure to provide `?search_path=gitnoter&sslmode=require` in the connection url
+**NOTE:** Make sure to provide `?search_path=batnoter&sslmode=require` in the connection url
 
 After successful migration restart the respective heroku app
 ```
-heroku restart -a gitnoter-staging
-heroku restart -a gitnoter
+heroku restart -a batnoter-staging
+heroku restart -a batnoter
 ```
 
 ## Check application logs using below heroku cli
 ```
-heroku logs -a gitnoter-staging --tail
-heroku logs -a gitnoter --tail
+heroku logs -a batnoter-staging --tail
+heroku logs -a batnoter --tail
 ```
 
 ## Download & apply postgres database dump
