@@ -1,4 +1,4 @@
-# Host GitNoter API Docker Application on Heroku
+# Host BatNoter API Docker Application on Heroku
 
 ## Create github environments for staging and production deployment
 - Go to github repository and open `Settings > Environments`
@@ -92,7 +92,7 @@ heroku config:set OAUTH2_GITHUB_REDIRECTURL='https://batnoter-staging.herokuapp.
 
 # setup production app configs
 heroku config:set APP_SECRETKEY='<secret>' -a batnoter
-heroku config:set APP_CLIENTURL='https://gitnoter.com' -a batnoter
+heroku config:set APP_CLIENTURL='https://batnoter.com' -a batnoter
 heroku config:set DATABASE_SSLMODE='require' -a batnoter
 heroku config:set DATABASE_DEBUG='true' -a batnoter
 heroku config:set HTTPSERVER_PORT='$PORT' -a batnoter
@@ -120,11 +120,11 @@ CREATE SCHEMA IF NOT EXISTS batnoter;
 ```
 
 ### Run database migration locally
-Unfortunately heroku does not have an option to update the docker command (`CMD`) and run the image. So we can not use gitnoter docker image on heroku to run migrations. We can do it locally simply be running
+Unfortunately heroku does not have an option to update the docker command (`CMD`) and run the image. So we can not use batnoter docker image on heroku to run migrations. We can do it locally simply be running
 ```
-migrate -path migrations -database "postgresql://user:password@host:5432/database?search_path=gitnoter&sslmode=require" -verbose up
+migrate -path migrations -database "postgresql://user:password@host:5432/database?search_path=batnoter&sslmode=require" -verbose up
 ```
-Just replace the postgres url with the [heroku config](https://dashboard.heroku.com/apps/gitnoter/settings) `DATABASE_URL` value.
+Just replace the postgres url with the [heroku config](https://dashboard.heroku.com/apps/batnoter/settings) `DATABASE_URL` value.
 
 **NOTE:** Make sure to provide `?search_path=batnoter&sslmode=require` in the connection url
 
