@@ -27,6 +27,15 @@ heroku create gitnoter
 heroku stack:set container -a gitnoter
 ```
 
+## Point api subdomain to heroku app
+```
+heroku domains:add api.gitnoter.com -a gitnoter
+```
+Then go to your domain registrar and configure the the CNAME DNS record to point to heroku app
+```
+Type:CNAME Host:api Value:gitnoter.herokuapp.com
+```
+
 ## Create postgres inside inside heroku app using addons
 ```
 # create staging instance
