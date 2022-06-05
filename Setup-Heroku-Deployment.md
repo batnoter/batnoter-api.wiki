@@ -39,7 +39,27 @@ Type:CNAME Host:api Value:gitnoter.herokuapp.com
 **NOTE:** To add a custom domain using heroku, you will need to have your heroku account verified by adding credit card (heroku does not charge you for custom subdomain). If you don't have a credit card or you do not wish to use it with heroku you can use the below alternate method that makes use of Cloudflare workers and creates a reverse proxy to heroku app.
 
 ### Using Cloudflare reverse proxy worker
-Go to your cloudflare account and add 
+- Login to your cloudflare account
+- Click on `Workers > Create a Service`
+- Add the following
+  ```
+  addEventListener('fetch', event => {
+    event.respondWith(handleRequest(event.request))
+  })
+
+  async function handleRequest(request) {
+    // new URL object to play with,
+    // based on the one being requested.
+    // e.g. https://domain.com/blog/page
+    var url = new URL(request.url)
+    // set hostname to the place we're proxying requests from
+    url.hostname = "gitnoter.herokuapp.com"
+  
+    // pass the modified url back to the request,
+    let response = await fetch(url, request)
+    return response;
+  }
+  ```
 
 ## Create postgres inside inside heroku app using addons
 ```
