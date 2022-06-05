@@ -28,6 +28,7 @@ heroku stack:set container -a gitnoter
 ```
 
 ## Point api subdomain to heroku app
+### Using heroku's custom domain feature
 ```
 heroku domains:add api.gitnoter.com -a gitnoter
 ```
@@ -35,6 +36,10 @@ Then go to your domain registrar and configure the the CNAME DNS record to point
 ```
 Type:CNAME Host:api Value:gitnoter.herokuapp.com
 ```
+**NOTE:** To add a custom domain using heroku, you will need to have your heroku account verified by adding credit card (heroku does not charge you for custom subdomain). If you don't have a credit card or you do not wish to use it with heroku you can use the below alternate method that makes use of Cloudflare workers and creates a reverse proxy to heroku app.
+
+### Using Cloudflare reverse proxy worker
+Go to your cloudflare account and add 
 
 ## Create postgres inside inside heroku app using addons
 ```
