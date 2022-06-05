@@ -61,6 +61,11 @@ Type:CNAME Host:api Value:gitnoter.herokuapp.com
     return response;
   }
   ```
+  Name the service as `batnoter-api`
+- Now go to `Websites > batnoter.com > Workers > HTTP Routes > Add Route` and add the following route
+- Add route as `api.batnoter.com/*` and choose `batnoter-api` from dropdown and save the route
+
+This will now reverse proxy all the requests to the `api.batnoter.com` to `batnoter.herokuapp.com`
 
 ## Create postgres inside inside heroku app using addons
 ```
