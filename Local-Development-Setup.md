@@ -37,14 +37,14 @@ cp config.yaml .config.yaml
 #### Start http server
 Make sure that the `.config.yaml` file is configured correctly & database is up.
 ```shell
-./gitnoter-api migrateup
-./gitnoter-api serve
+./batnoter-api migrateup
+./batnoter-api serve
 ```
 
 ### Build docker image & run the application with docker locally
 #### Build docker image locally
 ```shell
-docker build -t gitnoter-api:latest .
+docker build -t batnoter-api:latest .
 ```
 
 #### Start containers with required configuration
@@ -53,7 +53,7 @@ docker build -t gitnoter-api:latest .
 docker network create gn-network
 docker run --name postgres12 --network gn-network -p 5432:5432 -e POSTGRES_USER=root -e POSTGRES_PASSWORD=secret -d postgres:12-alpine
 docker exec -it postgres12 createdb --username=root --owner=root gn_db
-docker exec -it postgres12 sh -c "psql -U root -d gn_db -c \"CREATE SCHEMA IF NOT EXISTS gitnoter;\" "
+docker exec -it postgres12 sh -c "psql -U root -d gn_db -c \"CREATE SCHEMA IF NOT EXISTS batnoter;\" "
 
 # inspect the ip-address of postgres container
 docker inspect <postgres-container-id>
@@ -67,7 +67,7 @@ docker run --network gn-network -it \
 -e DATABASE_PASSWORD='secret' \
 -e DATABASE_SSLMODE='disable' \
 -e DATABASE_DEBUG='true' \
-gitnoter-api /app/gitnoter-api migrateup
+batnoter-api /app/batnoter-api migrateup
 
 # start server (replace '<postgres-container-ip>' with the actual ip-address)
 docker run --network gn-network -it \
@@ -84,7 +84,7 @@ docker run --network gn-network -it \
 -e OAUTH2_GITHUB_CLIENTSECRET='<github_client_secret>' \
 -e OAUTH2_GITHUB_REDIRECTURL='http://localhost:3000/api/v1/oauth2/github/callback' \
 -p 8080:8080 \
-gitnoter-api
+batnoter-api
 ```
 
 This will start the server on the specified port.
